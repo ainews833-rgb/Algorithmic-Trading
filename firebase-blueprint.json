@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Trader user profile and permissions",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 256 },
+        "displayName": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt"]
+    },
+    "TradeJournal": {
+      "title": "TradeJournal",
+      "description": "Historical trading journal entries and performance logs",
+      "type": "object",
+      "properties": {
+        "tradeId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 20 },
+        "symbol": { "type": "string", "maxLength": 32 },
+        "exchange": { "type": "string", "maxLength": 16 },
+        "strategy": { "type": "string", "maxLength": 64 },
+        "direction": { "type": "string", "enum": ["LONG", "SHORT"] },
+        "entryPrice": { "type": "number" },
+        "exitPrice": { "type": "number" },
+        "stopLoss": { "type": "number" },
+        "target": { "type": "number" },
+        "quantity": { "type": "number" },
+        "grossPnL": { "type": "number" },
+        "charges": { "type": "number" },
+        "netPnL": { "type": "number" },
+        "rMultiple": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "entryTime": { "type": "string", "format": "date-time" },
+        "exitTime": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["WIN", "LOSS", "BREAKEVEN"] },
+        "reasonForEntry": { "type": "string", "maxLength": 512 },
+        "reasonForExit": { "type": "string", "maxLength": 512 },
+        "tradingMode": { "type": "string", "enum": ["PAPER", "LIVE", "BACKTEST"] }
+      },
+      "required": ["tradeId", "userId", "symbol", "direction", "entryPrice", "exitPrice", "netPnL"]
+    },
+    "RiskConfigEntity": {
+      "title": "RiskConfigEntity",
+      "description": "User risk management rules and parameters",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "totalTradingCapital": { "type": "number" },
+        "maxCapitalPerTrade": { "type": "number" },
+        "maxRiskPerTradePercent": { "type": "number" },
+        "maxDailyLoss": { "type": "number" },
+        "maxDailyTrades": { "type": "number" },
+        "maxOpenPositions": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "totalTradingCapital", "maxDailyLoss"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User identity documents"
+    },
+    "/users/{userId}/trades/{tradeId}": {
+      "schema": "TradeJournal",
+      "description": "Private user trading history"
+    },
+    "/users/{userId}/settings/risk": {
+      "schema": "RiskConfigEntity",
+      "description": "Private user risk configuration"
+    }
+  }
+}

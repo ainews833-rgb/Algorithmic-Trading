@@ -1,0 +1,6 @@
+{
+  "name": "Personal Algorithmic Trading Platform",
+  "description": "A private personal algorithmic trading platform featuring TradingView webhook integration, DhanHQ broker connectivity, risk management engine, paper trading simulation, position sizing, live order lifecycle tracking, and trade analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
